@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { User, Clock, Utensils, RotateCcw, Home, ShoppingBag } from 'lucide-react';
 import styles from './HistoricoPedidos.module.css';
 
@@ -49,6 +50,7 @@ const PEDIDOS_HISTORICO = [
 ];
 
 export default function HistoricoPedidos() {
+    const navigate = useNavigate();
     const [filtroAtivo, setFiltroAtivo] = useState('todos');
 
     const formatarMoeda = (valor) =>
@@ -63,7 +65,6 @@ export default function HistoricoPedidos() {
     return (
         <div className={styles['pagina-envoltorio']}>
             <div className={styles['container-celular']}>
-                {/* Cabeçalho Superior */}
                 <header className={styles['cabecalho-app']}>
                     <div className={styles['cabecalho-topo']}>
                         <div className={styles['espacador-cabecalho']} />
@@ -74,6 +75,7 @@ export default function HistoricoPedidos() {
                         <button
                             type="button"
                             className={styles['botao-perfil']}
+                            onClick={() => navigate('/login')}
                             aria-label="Perfil">
                             <User size={16} />
                         </button>
@@ -88,7 +90,6 @@ export default function HistoricoPedidos() {
                         </span>
                     </div>
 
-                    {/* Filtros */}
                     <div className={styles['barra-filtros']}>
                         <button
                             type="button"
@@ -116,7 +117,6 @@ export default function HistoricoPedidos() {
                         </button>
                     </div>
 
-                    {/* Cartões de Pedidos */}
                     <div className={styles['lista-pedidos']}>
                         {pedidosFiltrados.map((pedido) => (
                             <article key={pedido.id} className={styles['cartao-pedido']}>
@@ -156,7 +156,8 @@ export default function HistoricoPedidos() {
                                         {pedido.tipoStatus === 'em-preparo' ? (
                                             <button
                                                 type="button"
-                                                className={styles['botao-acompanhar']}>
+                                                className={styles['botao-acompanhar']}
+                                                onClick={() => navigate('/acompanhar-pedido')}>
                                                 <Clock size={14} />
                                                 <span>{pedido.acaoPrincipal}</span>
                                             </button>
@@ -164,13 +165,15 @@ export default function HistoricoPedidos() {
                                             <>
                                                 <button
                                                     type="button"
-                                                    className={styles['botao-detalhes']}>
+                                                    className={styles['botao-detalhes']}
+                                                    onClick={() => navigate('/acompanhar-pedido')}>
                                                     {pedido.acaoPrincipal}
                                                 </button>
                                                 {pedido.podeRepetir && (
                                                     <button
                                                         type="button"
                                                         className={styles['botao-repetir']}
+                                                        onClick={() => navigate('/carrinho')}
                                                         aria-label="Repetir pedido">
                                                         <RotateCcw size={14} />
                                                     </button>
@@ -184,31 +187,32 @@ export default function HistoricoPedidos() {
                     </div>
                 </main>
 
-                {/* Navegação Inferior */}
                 <nav className={styles['navegacao-inferior']}>
-                    <a href="#inicio" className={styles['item-navegacao']}>
+                    <Link to="/" className={styles['item-navegacao']}>
                         <Home size={16} />
                         <span>Início</span>
-                    </a>
-                    <a href="#cardapio" className={styles['item-navegacao']}>
+                    </Link>
+                    <Link to="/cardapio" className={styles['item-navegacao']}>
                         <Utensils size={16} />
                         <span>Cardápio</span>
-                    </a>
-                    <a href="#pedidos" className={`${styles['item-navegacao']} ${styles['ativo']}`}>
+                    </Link>
+                    <Link
+                        to="/historico-pedidos"
+                        className={`${styles['item-navegacao']} ${styles['ativo']}`}>
                         <Clock size={16} />
                         <span>Pedidos</span>
-                    </a>
-                    <a href="#carrinho" className={styles['item-navegacao']}>
+                    </Link>
+                    <Link to="/carrinho" className={styles['item-navegacao']}>
                         <div className={styles['envoltorio-icone-carrinho']}>
                             <ShoppingBag size={16} />
                             <span className={styles['contador-carrinho']}>2</span>
                         </div>
                         <span>Carrinho</span>
-                    </a>
-                    <a href="#perfil" className={styles['item-navegacao']}>
+                    </Link>
+                    <Link to="/login" className={styles['item-navegacao']}>
                         <User size={16} />
                         <span>Perfil</span>
-                    </a>
+                    </Link>
                 </nav>
             </div>
         </div>

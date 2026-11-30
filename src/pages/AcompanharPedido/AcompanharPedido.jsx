@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { User, Clock, Check, Utensils, ShoppingBag, QrCode, Home } from 'lucide-react';
 import styles from './AcompanharPedido.module.css';
 
@@ -9,23 +10,25 @@ const PRODUTOS_SOLICITADOS = [
 ];
 
 export default function AcompanharPedido() {
+    const navigate = useNavigate();
+
     const formatarMoeda = (valor) =>
         valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
     return (
         <div className={styles['pagina-envoltorio']}>
             <div className={styles['container-celular']}>
-                {/* Cabeçalho Superior */}
                 <header className={styles['cabecalho-app']}>
                     <div className={styles['cabecalho-topo']}>
                         <div className={styles['espacador-cabecalho']} />
                         <div className={styles['grupo-titulo-marca']}>
                             <span className={styles['subtitulo-marca']}>Cantina Inteligente</span>
-                            <span className={styles['pagina-marca']}>Início</span>
+                            <span className={styles['pagina-marca']}>Pedidos</span>
                         </div>
                         <button
                             type="button"
                             className={styles['botao-perfil']}
+                            onClick={() => navigate('/login')}
                             aria-label="Perfil">
                             <User size={16} />
                         </button>
@@ -33,7 +36,6 @@ export default function AcompanharPedido() {
                 </header>
 
                 <main className={styles['conteudo-principal']}>
-                    {/* Cartão Principal do Pedido */}
                     <section className={styles['cartao']}>
                         <div className={styles['topo-pedido']}>
                             <div>
@@ -59,7 +61,6 @@ export default function AcompanharPedido() {
                         </div>
                     </section>
 
-                    {/* Progresso do Pedido */}
                     <section className={styles['cartao']}>
                         <div className={styles['cabecalho-secao']}>
                             <h2>Progresso do Pedido</h2>
@@ -111,7 +112,6 @@ export default function AcompanharPedido() {
                         </div>
                     </section>
 
-                    {/* Código de Retirada */}
                     <section className={styles['cartao']}>
                         <div className={styles['cartao-retirada']}>
                             <div>
@@ -132,7 +132,6 @@ export default function AcompanharPedido() {
                         </div>
                     </section>
 
-                    {/* Produtos Solicitados */}
                     <section className={styles['cartao']}>
                         <div className={styles['cabecalho-secao']}>
                             <h2>Produtos Solicitados</h2>
@@ -161,31 +160,32 @@ export default function AcompanharPedido() {
                     </section>
                 </main>
 
-                {/* Navegação Inferior */}
                 <nav className={styles['navegacao-inferior']}>
-                    <a href="#inicio" className={styles['item-navegacao']}>
+                    <Link to="/" className={styles['item-navegacao']}>
                         <Home size={16} />
                         <span>Início</span>
-                    </a>
-                    <a href="#cardapio" className={styles['item-navegacao']}>
+                    </Link>
+                    <Link to="/cardapio" className={styles['item-navegacao']}>
                         <Utensils size={16} />
                         <span>Cardápio</span>
-                    </a>
-                    <a href="#pedidos" className={`${styles['item-navegacao']} ${styles['ativo']}`}>
+                    </Link>
+                    <Link
+                        to="/historico-pedidos"
+                        className={`${styles['item-navegacao']} ${styles['ativo']}`}>
                         <Clock size={16} />
                         <span>Pedidos</span>
-                    </a>
-                    <a href="#carrinho" className={styles['item-navegacao']}>
+                    </Link>
+                    <Link to="/carrinho" className={styles['item-navegacao']}>
                         <div className={styles['envoltorio-icone-carrinho']}>
                             <ShoppingBag size={16} />
                             <span className={styles['contador-carrinho']}>2</span>
                         </div>
                         <span>Carrinho</span>
-                    </a>
-                    <a href="#perfil" className={styles['item-navegacao']}>
+                    </Link>
+                    <Link to="/login" className={styles['item-navegacao']}>
                         <User size={16} />
                         <span>Perfil</span>
-                    </a>
+                    </Link>
                 </nav>
             </div>
         </div>

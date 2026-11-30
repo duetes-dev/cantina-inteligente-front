@@ -15,7 +15,6 @@ import ConfirmacaoPedido from './pages/ConfirmacaoPedido/ConfirmacaoPedido';
 import AcompanharPedido from './pages/AcompanharPedido/AcompanharPedido';
 import HistoricoPedidos from './pages/HistoricoPedidos/HistoricoPedidos';
 
-
 // Páginas Administrativas (Cantina)
 import Dashboard from './pages/Dashboard/Dashboard';
 import GerenciarPedidos from './pages/GerenciarPedidos/GerenciarPedidos';
@@ -36,6 +35,7 @@ export default function App() {
                 {/* Fluxo do Estudante */}
                 <Route path="/home" element={<Home />} />
                 <Route path="/cardapio" element={<Cardapio />} />
+                <Route path="/produto" element={<Produto />} />
                 <Route path="/produto/:id" element={<Produto />} />
                 <Route path="/carrinho" element={<Carrinho />} />
                 <Route path="/confirmacao-pedido" element={<ConfirmacaoPedido />} />

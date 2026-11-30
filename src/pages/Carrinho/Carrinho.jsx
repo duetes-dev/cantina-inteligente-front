@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   User,
   ArrowLeft,
@@ -35,6 +36,8 @@ const ITENS_INICIAIS = [
 ];
 
 export default function Carrinho() {
+  const navigate = useNavigate();
+
   const [itens, setItens] = useState(ITENS_INICIAIS);
   const [copoSustentavel, setCopoSustentavel] = useState(true);
   const [cupom, setCupom] = useState('');
@@ -74,11 +77,17 @@ export default function Carrinho() {
   const totalPagar = Math.max(0, subtotal - descontoCopo);
   const totalUnidades = itens.reduce((soma, item) => soma + item.quantidade, 0);
 
+  const finalizarPedido = () => {
+    exibirAviso('Pedido enviado para a cantina!');
+    setTimeout(() => {
+      navigate('/acompanhar-pedido');
+    }, 600);
+  };
+
   return (
     <div className={styles['pagina-envoltorio']}>
       <div className={styles['container-celular']}>
 
-        {/* Cabeçalho Superior */}
         <header className={styles['cabecalho-app']}>
           <div className={styles['cabecalho-topo']}>
             <div className={styles['espacador-cabecalho']} />
@@ -86,7 +95,12 @@ export default function Carrinho() {
               <span className={styles['subtitulo-marca']}>Cantina Inteligente</span>
               <span className={styles['pagina-marca']}>Carrinho</span>
             </div>
-            <button type="button" className={styles['botao-perfil']} aria-label="Perfil">
+            <button
+              type="button"
+              className={styles['botao-perfil']}
+              onClick={() => navigate('/login')}
+              aria-label="Perfil"
+            >
               <User size={16} />
             </button>
           </div>
@@ -95,7 +109,7 @@ export default function Carrinho() {
             <button
               type="button"
               className={styles['botao-icone-circular']}
-              onClick={() => window.history.back()}
+              onClick={() => navigate('/cardapio')}
               aria-label="Voltar"
             >
               <ArrowLeft size={16} />
@@ -114,10 +128,16 @@ export default function Carrinho() {
               <ShoppingBag size={36} className={styles['icone-vazio']} />
               <h2>Seu carrinho está vazio</h2>
               <p>Adicione lanches ou bebidas do cardápio para montar seu pedido.</p>
+              <button
+                type="button"
+                className={styles['botao-continuar']}
+                onClick={() => navigate('/cardapio')}
+              >
+                <span>Ir para o cardápio</span>
+              </button>
             </section>
           ) : (
             <>
-              {/* Lista de Itens */}
               <section className={styles['lista-itens']}>
                 {itens.map((item) => (
                   <article key={item.id} className={styles['cartao-item']}>
@@ -171,7 +191,6 @@ export default function Carrinho() {
                 ))}
               </section>
 
-              {/* Copo Sustentável */}
               <label className={styles['cartao-sustentavel']}>
                 <div className={styles['sustentavel-esquerda']}>
                   <div className={styles['icone-folha']}>
@@ -190,7 +209,6 @@ export default function Carrinho() {
                 />
               </label>
 
-              {/* Cupom */}
               <section className={styles['cartao']}>
                 <label htmlFor="campo-cupom" className={styles['rotulo-cupom']}>
                   Cupom ou código escolar
@@ -218,7 +236,6 @@ export default function Carrinho() {
                 </div>
               </section>
 
-              {/* Resumo Financeiro */}
               <section className={styles['cartao']}>
                 <h2 className={styles['titulo-resumo']}>Resumo do Pedido</h2>
 
@@ -253,12 +270,15 @@ export default function Carrinho() {
           )}
         </main>
 
-        {/* Barra Inferior Fixa */}
         <div className={styles['container-barra-inferior']}>
           {itens.length > 0 && (
             <div className={styles['barra-continuar']}>
-              <button type="button" className={styles['botao-continuar']}>
-                <span>Continuar para confirmação</span>
+              <button
+                type="button"
+                className={styles['botao-continuar']}
+                onClick={finalizarPedido}
+              >
+                <span>Finalizar pedido</span>
                 <div className={styles['continuar-direita']}>
                   <strong>{formatarMoeda(totalPagar)}</strong>
                   <ArrowRight size={16} />
@@ -268,29 +288,29 @@ export default function Carrinho() {
           )}
 
           <nav className={styles['navegacao-inferior']}>
-            <a href="#inicio" className={styles['item-navegacao']}>
+            <Link to="/" className={styles['item-navegacao']}>
               <Home size={16} />
               <span>Início</span>
-            </a>
-            <a href="#cardapio" className={styles['item-navegacao']}>
+            </Link>
+            <Link to="/cardapio" className={styles['item-navegacao']}>
               <Utensils size={16} />
               <span>Cardápio</span>
-            </a>
-            <a href="#pedidos" className={styles['item-navegacao']}>
+            </Link>
+            <Link to="/historico-pedidos" className={styles['item-navegacao']}>
               <Clock size={16} />
               <span>Pedidos</span>
-            </a>
-            <a href="#carrinho" className={`${styles['item-navegacao']} ${styles['ativo']}`}>
+            </Link>
+            <Link to="/carrinho" className={`${styles['item-navegacao']} ${styles['ativo']}`}>
               <div className={styles['envoltorio-icone-carrinho']}>
                 <ShoppingBag size={16} />
                 <span className={styles['contador-carrinho']}>{totalUnidades}</span>
               </div>
               <span>Carrinho</span>
-            </a>
-            <a href="#perfil" className={styles['item-navegacao']}>
+            </Link>
+            <Link to="/login" className={styles['item-navegacao']}>
               <User size={16} />
               <span>Perfil</span>
-            </a>
+            </Link>
           </nav>
         </div>
 
