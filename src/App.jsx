@@ -3,21 +3,21 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Autenticação
 import Login from './pages/Login/Login';
-//import Cadastro from './pages/Cadastro/Cadastro';
+import Cadastro from './pages/Cadastro/Cadastro';
 
 // Páginas do Estudante / Cliente
 import Home from './pages/Home/Home';
-//import Cardapio from './pages/Cardapio/Cardapio';
-// import Produto from './pages/Produto/Produto';
-//import Carrinho from './pages/Carrinho/Carrinho';
-//import ConfirmacaoPedido from './pages/ConfirmacaoPedido/ConfirmacaoPedido';
-//import AcompanharPedido from './pages/AcompanharPedido/AcompanharPedido';
-//import HistoricoPedidos from './pages/HistoricoPedidos/HistoricoPedidos';
+import Cardapio from './pages/Cardapio/Cardapio';
+import Produto from './pages/Produto/Produto';
+import Carrinho from './pages/Carrinho/Carrinho';
+import ConfirmacaoPedido from './pages/ConfirmacaoPedido/ConfirmacaoPedido';
+import AcompanharPedido from './pages/AcompanharPedido/AcompanharPedido';
+import HistoricoPedidos from './pages/HistoricoPedidos/HistoricoPedidos';
 
 // Páginas Administrativas (Cantina)
-//import Dashboard from './pages/Dashboard/Dashboard';
-//import GerenciarPedidos from './pages/GerenciarPedidos/GerenciarPedidos';
-//import GerenciarProdutos from './pages/GerenciarProdutos/GerenciarProdutos';
+import Dashboard from './pages/Dashboard/Dashboard';
+import GerenciarPedidos from './pages/GerenciarPedidos/GerenciarPedidos';
+import GerenciarProdutos from './pages/GerenciarProdutos/GerenciarProdutos';
 
 export default function App() {
     return (
