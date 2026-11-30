@@ -34,6 +34,7 @@ export default function App() {
                 {/* Fluxo do Estudante */}
                 <Route path="/home" element={<Home />} />
                 <Route path="/cardapio" element={<Cardapio />} />
+                <Route path="/produto" element={<Produto />} />
                 <Route path="/produto/:id" element={<Produto />} />
                 <Route path="/carrinho" element={<Carrinho />} />
                 <Route path="/acompanhar-pedido" element={<AcompanharPedido />} />
