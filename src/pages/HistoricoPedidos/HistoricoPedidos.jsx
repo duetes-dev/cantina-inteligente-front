@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { User, Clock, Utensils, RotateCcw, Home, ShoppingBag } from 'lucide-react';
 import styles from './HistoricoPedidos.module.css';
 

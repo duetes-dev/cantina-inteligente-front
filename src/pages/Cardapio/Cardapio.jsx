@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     User,
@@ -18,98 +18,31 @@ import {
 } from 'lucide-react';
 import estilos from './Cardapio.module.css';
 
-const FILTROS_CATEGORIA = [
-    { id: 'todos', nome: 'Todos', quantidade: 24 },
-    { id: 'sanduiches', nome: 'Sanduíches' },
-    { id: 'sucos', nome: 'Sucos & Bebidas' },
-    { id: 'salgados', nome: 'Salgados' },
-    { id: 'saudaveis', nome: 'Saudáveis' },
-];
+useEffect(() => {
+    async function fetchCategorias() {
+        try {
+            const response = await api.get('/categorias');
+            // Processar os dados das categorias
+        } catch (error) {
+            console.error('Erro ao buscar categorias:', error);
+        }
+    }
 
-const PRODUTOS_CARDAPIO = [
-    {
-        id: 1,
-        nome: 'Sanduíche Natural de Frango',
-        descricao:
-            'Pão integral multigrãos, frango desfiado temperado com ervas, ricota cremosa e cenoura fresca ralada.',
-        preco: 8.5,
-        categoria: 'sanduiches',
-        seloSuperior: 'Mais pedido',
-        tipoSeloSuperior: 'verde',
-        seloInferior: 'Pronta entrega',
-        tipoSeloInferior: 'pontoVerde',
-        disponivel: true,
-        imagem: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-        id: 2,
-        nome: 'Suco Natural de Laranja 400ml',
-        descricao:
-            'Laranjas frescas da estação espremidas na hora, sem conservantes e sem adição de açúcares.',
-        preco: 6.0,
-        categoria: 'sucos',
-        seloSuperior: '100% Integral',
-        tipoSeloSuperior: 'verde',
-        seloInferior: 'Geladinho no balcão',
-        tipoSeloInferior: 'pontoVerde',
-        disponivel: true,
-        imagem: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-        id: 3,
-        nome: 'Pão de Queijo Mineiro',
-        descricao:
-            'Tradicional receita mineira com polvilho artesanal e queijo meia cura da serra da Canastra.',
-        preco: 4.5,
-        categoria: 'salgados',
-        seloSuperior: 'Quentinho da Fornada',
-        tipoSeloSuperior: 'verde',
-        seloInferior: 'Fornada a cada 20 min',
-        tipoSeloInferior: 'pontoVerde',
-        disponivel: true,
-        imagem: 'https://images.unsplash.com/photo-1598142982901-df6cec10ae35?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-        id: 4,
-        nome: 'Salada de Frutas com Mel',
-        descricao:
-            'Mix balanceado de manga, morango fresco, kiwi e uvas selecionadas com sachê de mel silvestre.',
-        preco: 7.0,
-        categoria: 'saudaveis',
-        seloSuperior: 'Fit & Leve',
-        tipoSeloSuperior: 'verde',
-        seloInferior: 'Em estoque (fresco)',
-        tipoSeloInferior: 'pontoVerde',
-        disponivel: true,
-        imagem: 'https://images.unsplash.com/photo-1568158879083-c42860933ed7?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-        id: 5,
-        nome: 'Torta de Frango com Requeijão',
-        descricao:
-            'Massa artesanal que derrete na boca com frango desfiado temperado e camada farta de requeijão cremoso.',
-        preco: 9.0,
-        categoria: 'salgados',
-        seloSuperior: 'Últimas unidades',
-        tipoSeloSuperior: 'alerta',
-        seloInferior: 'Apenas 3 restantes',
-        tipoSeloInferior: 'pontoAlerta',
-        disponivel: true,
-        imagem: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-        id: 6,
-        nome: 'Croissant Multigrãos',
-        descricao:
-            'Massa folhada francesa de fermentação lenta com mix de sementes e grãos tostados selecionados.',
-        preco: 8.0,
-        categoria: 'salgados',
-        seloSuperior: null,
-        seloInferior: null,
-        disponivel: false,
-        imagem: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
-    },
-];
+    fetchCategorias();
+}, []);
+
+useEffect(() => {
+    async function fetchProdutos() {
+        try {
+            const response = await api.get('/produtos');
+            // Processar os dados dos produtos
+        } catch (error) {
+            console.error('Erro ao buscar produtos:', error);
+        }
+    }
+
+    fetchProdutos();
+}, []);
 
 export default function Cardapio() {
     const navegar = useNavigate();

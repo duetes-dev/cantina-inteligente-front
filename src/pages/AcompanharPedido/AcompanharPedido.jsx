@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { User, Clock, Check, Utensils, ShoppingBag, QrCode, Home } from 'lucide-react';
 import styles from './AcompanharPedido.module.css';
 
