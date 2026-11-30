@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
     Utensils,
     GraduationCap,
@@ -14,7 +15,9 @@ import {
 } from 'lucide-react';
 import estilos from './Login.module.css';
 
-export default function Login({ aoIrParaCadastro }) {
+export default function Login() {
+    const navegar = useNavigate();
+
     const [identificacao, setIdentificacao] = useState('');
     const [senha, setSenha] = useState('');
     const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -22,7 +25,8 @@ export default function Login({ aoIrParaCadastro }) {
 
     const lidarComEnvio = (evento) => {
         evento.preventDefault();
-        console.log('Dados de login:', { identificacao, senha, lembrarAparelho });
+        localStorage.setItem('perfilUsuario', 'estudante');
+        navegar('/home');
     };
 
     return (
@@ -92,7 +96,10 @@ export default function Login({ aoIrParaCadastro }) {
                                 <label className={estilos.rotulo} htmlFor="campo-senha-login">
                                     Senha
                                 </label>
-                                <a href="#recuperar-senha" className={estilos.linkEsqueciSenha}>
+                                <a
+                                    href="#recuperar-senha"
+                                    onClick={(e) => e.preventDefault()}
+                                    className={estilos.linkEsqueciSenha}>
                                     Esqueceu sua senha?
                                 </a>
                             </div>
@@ -178,7 +185,7 @@ export default function Login({ aoIrParaCadastro }) {
 
                         <button
                             type="button"
-                            onClick={() => navegar('/login-admin')}
+                            onClick={() => navegar('/login-adm')}
                             style={{
                                 width: '100%',
                                 marginTop: '12px',
@@ -213,17 +220,9 @@ export default function Login({ aoIrParaCadastro }) {
                 {/* Link para Cadastro */}
                 <p className={estilos.textoAlternarPagina}>
                     Ainda não tem conta?
-                    <a
-                        href="/cadastro"
-                        onClick={(e) => {
-                            if (aoIrParaCadastro) {
-                                e.preventDefault();
-                                aoIrParaCadastro();
-                            }
-                        }}
-                        className={estilos.linkAcaoVerde}>
+                    <Link to="/cadastro" className={estilos.linkAcaoVerde}>
                         Cadastre-se <ArrowUpRight size={14} />
-                    </a>
+                    </Link>
                 </p>
 
                 {/* Rodapé */}

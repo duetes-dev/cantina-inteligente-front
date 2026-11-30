@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Autenticação
@@ -29,7 +28,7 @@ export default function App() {
 
                 {/* Autenticação */}
                 <Route path="/login" element={<Login />} />
-                <Route path="/login-admin" element={<LoginAdmin />} />
+                <Route path="/login-adm" element={<LoginAdmin />} />
                 <Route path="/cadastro" element={<Cadastro />} />
 
                 {/* Fluxo do Estudante */}
