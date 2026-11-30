@@ -1,0 +1,45 @@
+.footer {
+  width: 100%;
+  background-color: #245c43;
+  color: white;
+  padding: 30px 5%;
+  margin-top: 50px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.info h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.info p {
+  font-size: 13px;
+  color: #d5e7dc;
+  margin: 0;
+}
+
+.copy p {
+  font-size: 12px;
+  color: #d5e7dc;
+  margin: 0;
+  text-align: right;
+}
+
+@media (max-width: 650px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .copy p {
+    text-align: center;
+  }
+}
