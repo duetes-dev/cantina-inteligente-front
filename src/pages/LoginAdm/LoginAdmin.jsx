@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
     ArrowLeft,
@@ -28,8 +28,8 @@ export default function LoginAdmin() {
         // Registra que o usuário logado é administrador
         localStorage.setItem('perfilUsuario', 'admin');
 
-        // Redireciona para a primeira tela de gestão da cantina
-        navegar('/gerenciar-pedidos');
+        // Redireciona para o Dashboard administrativo
+        navegar('/dashboard');
     };
 
     return (
