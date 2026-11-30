@@ -1,0 +1,219 @@
+
+.page {
+  min-height: 100vh;
+  background: #effbf3;
+  padding: 22px;
+  max-width: 1100px;
+  margin: auto;
+  color: #183d30;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.header, .welcome, .titleRow, .revenueTop,
+.revenueFoot, .panelHead, .product, .order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header { margin-bottom: 20px; }
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #53816d;
+}
+
+.header h1 {
+  font-size: 18px;
+  margin: 3px 0;
+}
+
+.user {
+  background: #145b43;
+  color: white;
+  border-radius: 50%;
+  padding: 10px;
+}
+
+.welcome, .revenue, .panel, .stat {
+  background: #fff;
+  border-radius: 15px;
+  padding: 16px;
+  box-shadow: 0 2px 12px #164b3510;
+}
+
+.welcome { margin-bottom: 20px; }
+
+.welcome > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome small, .stat small, .stat span,
+.revenue small, .revenueFoot, .panel p,
+.product small, .order small {
+  display: block;
+  color: #789087;
+  font-size: 11px;
+}
+
+.time, .goal, .status {
+  font-size: 10px;
+  background: #e5f7eb;
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+.titleRow { margin: 18px 0 10px; }
+
+.titleRow h2, .panel h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.titleRow span {
+  font-size: 11px;
+  color: #789087;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  margin: 8px 0;
+  color: #174f3c;
+}
+
+.revenue { margin: 14px 0; }
+
+.revenue h2 {
+  font-size: 25px;
+  margin: 7px 0;
+}
+
+.goal { color: #16834f; }
+
+.progress {
+  height: 8px;
+  background: #e7f1e9;
+  border-radius: 20px;
+  margin: 13px 0;
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  width: 82%;
+  height: 100%;
+  background: #239b68;
+  border-radius: 20px;
+}
+
+.revenueFoot { font-size: 10px; }
+
+.panel { margin: 14px 0; }
+
+.panelHead { margin-bottom: 12px; }
+
+.panelHead a {
+  font-size: 11px;
+  color: #18875a;
+  text-decoration: none;
+}
+
+.panel p { margin: 5px 0; }
+
+.chart {
+  height: 115px;
+  position: relative;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 27px,
+    #edf4ef 28px 29px
+  );
+  padding-top: 25px;
+}
+
+.chartLine {
+  height: 65px;
+  border-bottom: 3px solid #287b58;
+  border-radius: 50%;
+  transform: skewY(-8deg);
+  margin: 0 10%;
+}
+
+.chartLabels {
+  display: flex;
+  justify-content: space-between;
+  color: #91a69b;
+  font-size: 9px;
+  margin-top: 12px;
+}
+
+.product {
+  padding: 9px 0;
+  border-bottom: 1px solid #edf3ef;
+}
+
+.food {
+  font-size: 23px;
+  background: #eff7ef;
+  padding: 7px;
+  border-radius: 9px;
+}
+
+.product div { flex: 1; }
+.product b, .order b { font-size: 12px; }
+.product strong { font-size: 11px; }
+
+.product em {
+  font-style: normal;
+  color: #299366;
+  font-size: 10px;
+}
+
+.pills {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.pills span {
+  font-size: 10px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #edf5ef;
+}
+
+.pills span:first-child {
+  background: #185c45;
+  color: #fff;
+}
+
+.order {
+  padding: 12px 0;
+  border-top: 1px solid #edf3ef;
+}
+
+.order div { display: grid; gap: 5px; }
+
+.status {
+  white-space: nowrap;
+  color: #18764e;
+}
+
+@media (max-width: 650px) {
+  .page { padding: 14px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .revenueFoot { gap: 5px; flex-wrap: wrap; }
+  .titleRow { align-items: flex-start; }
+}
