@@ -10,7 +10,7 @@ import Home from './pages/Home/Home';
 import Cardapio from './pages/Cardapio/Cardapio';
 import Produto from './pages/Produto/Produto';
 import Carrinho from './pages/Carrinho/Carrinho';
-import ConfirmacaoPedido from './pages/ConfirmacaoPedido/ConfirmacaoPedido';
+import GerenciarCategorias from './pages/GerenciarCategorias/GerenciarCategorias';
 import AcompanharPedido from './pages/AcompanharPedido/AcompanharPedido';
 import HistoricoPedidos from './pages/HistoricoPedidos/HistoricoPedidos';
 
@@ -33,9 +33,9 @@ export default function App() {
                 {/* Fluxo do Estudante */}
                 <Route path="/home" element={<Home />} />
                 <Route path="/cardapio" element={<Cardapio />} />
-                {/* <Route path="/produto/:id" element={<Produto />} /> */}
+                <Route path="/produto/:id" element={<Produto />} />
+                <Route path="/gerenciar-categorias" element={<GerenciarCategorias />} />
                 <Route path="/carrinho" element={<Carrinho />} />
-                <Route path="/confirmacao-pedido" element={<ConfirmacaoPedido />} />
                 <Route path="/acompanhar-pedido" element={<AcompanharPedido />} />
                 <Route path="/historico-pedidos" element={<HistoricoPedidos />} />
 
