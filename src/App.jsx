@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Autenticação
 import Login from './pages/Login/Login';
+import LoginAdmin from './pages/LoginAdmin/LoginAdmin';
 import Cadastro from './pages/Cadastro/Cadastro';
 
 // Páginas do Estudante / Cliente
@@ -13,6 +14,7 @@ import Carrinho from './pages/Carrinho/Carrinho';
 import GerenciarCategorias from './pages/GerenciarCategorias/GerenciarCategorias';
 import AcompanharPedido from './pages/AcompanharPedido/AcompanharPedido';
 import HistoricoPedidos from './pages/HistoricoPedidos/HistoricoPedidos';
+
 
 // Páginas Administrativas (Cantina)
 import Dashboard from './pages/Dashboard/Dashboard';
@@ -28,6 +30,7 @@ export default function App() {
 
                 {/* Autenticação */}
                 <Route path="/login" element={<Login />} />
+                <Route path="/login-admin" element={<LoginAdmin />} />
                 <Route path="/cadastro" element={<Cadastro />} />
 
                 {/* Fluxo do Estudante */}

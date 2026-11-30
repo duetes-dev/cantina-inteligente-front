@@ -175,6 +175,25 @@ export default function Login({ aoIrParaCadastro }) {
                             <IdCard size={16} color="#1f5135" />
                             <span>Carteirinha Virtual ou ID Estudante</span>
                         </button>
+
+                        <button
+                            type="button"
+                            onClick={() => navegar('/login-admin')}
+                            style={{
+                                width: '100%',
+                                marginTop: '12px',
+                                padding: '12px',
+                                backgroundColor: 'transparent',
+                                color: '#1f5135',
+                                border: '1px solid #1f5135',
+                                borderRadius: '12px',
+                                fontSize: '13px',
+                                fontWeight: '700',
+                                fontFamily: 'inherit',
+                                cursor: 'pointer',
+                            }}>
+                            Quero entrar como administrador
+                        </button>
                     </div>
                 </div>
 
