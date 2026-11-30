@@ -1,0 +1,549 @@
+.paginaHome {
+  min-height: 100vh;
+  background-color: #f7f8f6;
+  color: #1a1d1b;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.containerMobile {
+  width: 100%;
+  max-width: 440px;
+  padding: 16px 18px 96px 18px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Cabeçalho Superior */
+.cabecalhoSuperior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.espacadorTopo {
+  width: 38px;
+}
+
+.tituloCabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.marcaTopo {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1f5135;
+}
+
+.subtituloTopo {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f5135;
+}
+
+.botaoPerfilTopo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #1f5135;
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Saudação e Saldo */
+.secaoSaudacao {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.tituloOla {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.textoSubtitulo {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.4;
+  margin: 4px 0 0 0;
+}
+
+.etiquetaSaldo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+/* Status Pedido Ativo */
+.cartaoPedidoAtivo {
+  background-color: #ffffff;
+  border: 1px solid #f3f4f6;
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+}
+
+.iconeStatusPedido {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #dff0e5;
+  color: #1f5135;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.pontoNotificacao {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #1f5135;
+  border: 2px solid #ffffff;
+}
+
+.infoStatusPedido {
+  flex: 1;
+}
+
+.codigoPedido {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.codigoPedido strong {
+  color: #1f5135;
+}
+
+.textoStatus {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin: 2px 0 0 0;
+}
+
+.botaoSetaPedido {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #f3f4f6;
+  color: #1f5135;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Busca */
+.caixaBusca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.iconeBusca {
+  position: absolute;
+  left: 16px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.campoBusca {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  background-color: #ffffff;
+  border: 1px solid #eceeed;
+  border-radius: 16px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1a1d1b;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.campoBusca::placeholder {
+  color: #9ca3af;
+}
+
+.campoBusca:focus {
+  border-color: #1f5135;
+}
+
+/* Banner Promocional */
+.bannerPromocional {
+  background: linear-gradient(135deg, #215738 0%, #163d27 100%);
+  border-radius: 22px;
+  padding: 18px;
+  color: #ffffff;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.conteudoBanner {
+  flex: 1;
+  z-index: 1;
+}
+
+.seloBanner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.tituloBanner {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 6px 0;
+}
+
+.descricaoBanner {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.4;
+  margin: 0 0 14px 0;
+}
+
+.botaoBanner {
+  background-color: #ffffff;
+  color: #1f5135;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.imagemBanner {
+  width: 115px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+/* Categorias */
+.secaoCategorias {
+  margin-bottom: 22px;
+}
+
+.cabecalhoSecao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tituloSecao {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.linkVerTodas {
+  background: none;
+  border: none;
+  color: #1f5135;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.listaCategorias {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.listaCategorias::-webkit-scrollbar {
+  display: none;
+}
+
+.cartaoCategoria {
+  min-width: 72px;
+  padding: 12px 8px;
+  background-color: #ffffff;
+  border: 1px solid #eceeed;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.categoriaAtiva {
+  background-color: #1f5135;
+  border-color: #1f5135;
+  color: #ffffff;
+}
+
+.emojiCategoria {
+  font-size: 20px;
+}
+
+.nomeCategoria {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.categoriaAtiva .nomeCategoria {
+  color: #ffffff;
+}
+
+/* Destaques da Cantina */
+.secaoDestaques {
+  margin-bottom: 18px;
+}
+
+.tituloComIcone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dicaSecao {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.gradeProdutos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.cartaoProduto {
+  background-color: #ffffff;
+  border: 1px solid #f0f1ef;
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+}
+
+.caixaImagemProduto {
+  position: relative;
+  width: 100%;
+  height: 115px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.seloProduto {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #1f5135;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.imagemProduto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.corpoProduto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.nomeProduto {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.descricaoProduto {
+  font-size: 11px;
+  color: #6b7280;
+  margin: 3px 0 10px 0;
+}
+
+.rodapeProduto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.precoProduto {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.botaoAdicionar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #1f5135;
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.botaoAdicionar:hover {
+  background-color: #173e28;
+}
+
+/* Banner Sustentável */
+.bannerSustentavel {
+  background-color: #ffffff;
+  border: 1px solid #eceeed;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconeSustentavel {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #e8f3ec;
+  color: #1f5135;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tituloSustentavel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.textoSustentavel {
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.4;
+  margin: 2px 0 0 0;
+}
+
+/* Barra de Navegação Inferior */
+.barraInferior {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 440px;
+  background-color: #ffffff;
+  border-top: 1px solid #eceeed;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 50;
+  box-sizing: border-box;
+}
+
+.itemNav {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.itemNavAtivo {
+  color: #1f5135;
+}
+
+.iconeComBadge {
+  position: relative;
+  display: flex;
+}
+
+.badgeCarrinho {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background-color: #1f5135;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
