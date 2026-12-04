@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     User,
@@ -17,52 +17,31 @@ import {
 } from 'lucide-react';
 import estilos from './Home.module.css';
 
-const LISTA_CATEGORIAS = [
-    { id: 'sanduiches', nome: 'Sanduíches', icone: '🥪' },
-    { id: 'sucos', nome: 'Sucos', icone: '🥤' },
-    { id: 'salgados', nome: 'Salgados', icone: '🥐' },
-    { id: 'saudaveis', nome: 'Saudáveis', icone: '🥗' },
-    { id: 'doces', nome: 'Doces', icone: '🍰' },
-];
+useEffect(() => {
+    async function fetchCategorias() {
+        try {
+            const response = await api.get('/categorias');
+            // Processar os dados das categorias
+        } catch (error) {
+            console.error('Erro ao buscar categorias:', error);
+        }
+    }
 
-const DESTAQUES_CANTINA = [
-    {
-        id: 1,
-        nome: 'Sanduíche Natural',
-        descricao: 'Frango desfiado com ricota',
-        preco: '8,50',
-        selo: 'Mais pedido',
-        categoria: 'sanduiches',
-        imagem: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 2,
-        nome: 'Suco de Laranja',
-        descricao: 'Natural 400ml geladinho',
-        preco: '6,00',
-        selo: '100% Fruta',
-        categoria: 'sucos',
-        imagem: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 3,
-        nome: 'Pão de Queijo',
-        descricao: 'Receita mineira tradicional',
-        preco: '4,50',
-        selo: 'Quentinho',
-        categoria: 'salgados',
-        imagem: 'https://images.unsplash.com/photo-1598142982901-df6cec10ae35?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 4,
-        nome: 'Salada de Frutas',
-        descricao: 'Com mel e sementes',
-        preco: '7,00',
-        selo: 'Fit & Leve',
-        categoria: 'saudaveis',
-        imagem: 'https://images.unsplash.com/photo-1568158879083-c42860933ed7?auto=format&fit=crop&w=400&q=80',
-    },
-];
+    fetchCategorias();
+}, []);
+
+useEffect(() => {
+    async function fetchProdutos() {
+        try {
+            const response = await api.get('/produtos');
+            // Processar os dados dos produtos
+        } catch (error) {
+            console.error('Erro ao buscar produtos:', error);
+        }
+    }
+
+    fetchProdutos();
+}, []);
 
 export default function Home() {
     const navegar = useNavigate();

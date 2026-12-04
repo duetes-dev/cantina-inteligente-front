@@ -2,62 +2,19 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './GerenciarProdutos.module.css';
 
-const initial = [
-    {
-        id: 1,
-        name: 'Sanduíche Natural Frango',
-        category: 'Sanduíches',
-        price: 14.5,
-        stock: 24,
-        emoji: '🥪',
-        active: true,
-    },
-    {
-        id: 2,
-        name: 'Suco Natural Laranja 400ml',
-        category: 'Sucos & Bebidas',
-        price: 8,
-        stock: 32,
-        emoji: '🥤',
-        active: true,
-    },
-    {
-        id: 3,
-        name: 'Pão de Queijo Mineiro',
-        category: 'Salgados',
-        price: 5.5,
-        stock: 18,
-        emoji: '🧀',
-        active: true,
-    },
-    {
-        id: 4,
-        name: 'Salada de Frutas com Mel',
-        category: 'Saudáveis & Frutas',
-        price: 9,
-        stock: 12,
-        emoji: '🥗',
-        active: false,
-    },
-    {
-        id: 5,
-        name: 'Torta de Frango',
-        category: 'Salgados',
-        price: 11.5,
-        stock: 8,
-        emoji: '🥧',
-        active: true,
-    },
-    {
-        id: 6,
-        name: 'Croissant Multigrãos',
-        category: 'Sanduíches',
-        price: 12,
-        stock: 15,
-        emoji: '🥐',
-        active: true,
-    },
-];
+useEffect(() => {
+    async function fetchProdutos() {
+        try {
+            const response = await fetch('http://localhost:3000/produtos');
+            const data = await response.json();
+            setItems(data);
+        } catch (error) {
+            console.error('Erro ao buscar produtos:', error);
+        }
+    }
+
+    fetchProdutos();
+}, []);
 
 export default function GerenciarProdutos() {
     const navegar = useNavigate();

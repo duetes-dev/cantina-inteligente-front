@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   User,
@@ -18,19 +18,33 @@ import {
 } from 'lucide-react';
 import styles from './Produto.module.css';
 
-const PRECO_BASE = 8.50;
+useEffect(() => {
+    async function fetchOpcaoPao() {
+        try {
+            const response = await fetch('http://localhost:3000/opcao_pao');
+            const data = await response.json();
+            // Processar os dados das opções de pão
+        } catch (error) {
+            console.error('Erro ao buscar opções de pães:', error);
+        }
+    }
 
-const OPCOES_PAO = [
-  { id: 'australiano', nome: 'Pão Australiano Artesanal', preco: 0 },
-  { id: 'multigraos', nome: 'Pão Integral Multigrãos', preco: 0 },
-  { id: 'frances', nome: 'Pão Francês Tradicional', preco: 0 },
-];
+    fetchOpcaoPao();
+}, []);
 
-const OPCOES_ADICIONAIS = [
-  { id: 'queijo', nome: 'Queijo branco fresco extra', descricao: '+2 fatias generosas', preco: 1.50 },
-  { id: 'tomate', nome: 'Tomate seco marinado', descricao: 'Toque aromático leve', preco: 1.20 },
-  { id: 'molho', nome: 'Molho mostarda e mel da casa', descricao: 'Potinho selado de 30ml', preco: 1.00 },
-];
+useEffect(() => {
+    async function fetchOpcaoAdicionais() {
+        try {
+            const response = await fetch('http://localhost:3000/opcao_adicionais');
+            const data = await response.json();
+            // Processar os dados das opções de adicionais
+        } catch (error) {
+            console.error('Erro ao buscar opções de adicionais:', error);
+        }
+    }
+
+    fetchOpcaoAdicionais();
+}, []);
 
 export default function Produto() {
   const navigate = useNavigate();
